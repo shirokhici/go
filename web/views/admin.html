@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.PageTitle}}</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js v3 CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- AOS Animation JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    
+    /* Hide spinner controls on number inputs for manual entry */
+    input[type="number"].no-spinner::-webkit-outer-spin-button,
+    input[type="number"].no-spinner::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"].no-spinner {
+      -moz-appearance: textfield;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradient 15s ease infinite;
+    }
+    
+    .glass {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    
+    .glass-light {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899, #8b5cf6);
+      background-size: 200% 100%;
+      animation: gradient 3s ease infinite;
+    }
+    
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: inherit;
+    }
+    
+    .stat-card {
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.3);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.5);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.7);
+    }
+    
+    /* Modern Admin Styles */
+    .modern-admin input, .modern-admin select, .modern-admin textarea {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 0.75rem;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .modern-admin input:focus, .modern-admin select:focus, .modern-admin textarea:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    }
+    
+    .modern-admin input::placeholder {
+      color: rgba(148, 163, 184, 0.6);
+    }
+    
+    .modern-admin button {
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+    }
+    
+    .modern-admin button:hover {
+      transform: translateY(-2px);
+    }
+    
+    .modern-admin .bg-blue-600 {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    }
+    
+    .modern-admin .bg-red-600 {
+      background: linear-gradient(135deg, #ef4444, #fb7185);
+    }
+    
+    .modern-admin .bg-green-600 {
+      background: linear-gradient(135deg, #10b981, #34d399);
+    }
+    
+    .modern-admin table {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    
+    .modern-admin thead {
+      background: rgba(139, 92, 246, 0.1);
+    }
+    
+    .modern-admin tbody tr:hover {
+      background: rgba(139, 92, 246, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 min-h-screen">
+  
+  <!-- Background Pattern -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+  </div>
+  
+  <div class="min-h-screen flex relative">
+    <!-- Modern Sidebar -->
+    <aside class="w-64 glass p-6 sticky top-0 h-screen">
+      <!-- Logo/Brand -->
+      <div class="mb-8" data-aos="fade-down">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 via-pink-500 to-purple-500 rounded-xl animate-gradient"></div>
+            <div class="absolute inset-0.5 bg-slate-950 rounded-xl"></div>
+            <i data-lucide="zap" class="w-6 h-6 text-purple-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+          </div>
+          <h1 class="text-xl font-bold text-white bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+            Admin Portal
+          </h1>
+        </div>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="space-y-2" data-aos="fade-up" data-aos-delay="100">
+        <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "dashboard"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/admin/homepage" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "homepage"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="home" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Homepage</span>
+        </a>
+        <a href="/admin/advertisers" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "advertisers"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="megaphone" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Advertisers</span>
+        </a>
+        <a href="/admin/whitelist" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "whitelist"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="shield-check" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Whitelist</span>
+        </a>
+        <a href="/admin/extension" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "extension"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="puzzle" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Extension</span>
+        </a>
+        <a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all group {{if eq .ActiveMenu "settings"}}bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white{{end}}">
+          <i data-lucide="settings" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Settings</span>
+        </a>
+        <div class="border-t border-slate-700 my-4"></div>
+        <a href="/admin/logout" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-red-400 hover:bg-red-500/20 transition-all group">
+          <i data-lucide="log-out" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 p-6">
+      <div class="modern-admin">
+        <!-- Page Header -->
+        <div class="mb-8" data-aos="fade-down">
+          <h2 class="text-3xl font-bold text-white flex items-center gap-3">
+            <span class="inline-block text-purple-400" data-lucide="user-round-pen"></span> 
+            {{.PageTitle}}
+          </h2>
+          <p class="text-slate-400 mt-2">Kelola sistem admin dengan mudah dan efisien</p>
+        </div>
+
+      {{if eq .ActiveMenu "dashboard"}}
+      <!-- Dashboard Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" data-aos="fade-up">
+        <div class="glass-light rounded-2xl p-6 stat-card group">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-slate-400 text-sm font-medium">Organic Traffic</div>
+              <div class="text-3xl font-bold text-white mt-2">{{.OrganicCount}}</div>
+              <div class="text-green-400 text-sm mt-1 flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                <span>+12% dari bulan lalu</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="users" class="w-6 h-6 text-white"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-light rounded-2xl p-6 stat-card group">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-slate-400 text-sm font-medium">Referral Traffic</div>
+              <div class="text-3xl font-bold text-white mt-2">{{.ReferralCount}}</div>
+              <div class="text-blue-400 text-sm mt-1 flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                <span>+8% dari bulan lalu</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="link" class="w-6 h-6 text-white"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-light rounded-2xl p-6 stat-card group">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-slate-400 text-sm font-medium">Total Visitors</div>
+              <div class="text-3xl font-bold text-white mt-2">{{.TotalCount}}</div>
+              <div class="text-purple-400 text-sm mt-1 flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                <span>+15% dari bulan lalu</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Recent Activity Section -->
+      <div class="glass-light rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+              <i data-lucide="activity" class="w-5 h-5 text-purple-400"></i>
+              Recent Activity
+            </h3>
+            <p class="text-slate-400 text-sm mt-1">10 aktivitas terakhir</p>
+          </div>
+          <form method="POST" action="/admin/dashboard/clear" onsubmit="return confirm('Clear all activity logs?');">
+            <button class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Clear All
+            </button>
+          </form>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left border-b border-slate-700">
+              <tr>
+                <th class="py-3 px-4 text-slate-300 font-medium">No</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Time</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Type</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Source</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Marketing</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Validation</th>
+                <th class="py-3 px-4 text-slate-300 font-medium">Referrer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{if eq (len .Logs) 0}}
+                <tr><td colspan="7" class="py-4 px-4 text-slate-400 text-center">Belum ada aktivitas.</td></tr>
+              {{else}}
+                {{range $i, $log := .Logs}}
+                  <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                    <td class="py-3 px-4 text-xs text-slate-300">{{$i | inc}}</td>
+                    <td class="py-3 px-4 text-xs text-slate-400">{{$log.CreatedAt.Format "2006-01-02 15:04:05"}}</td>
+                    <td class="py-3 px-4 text-white">{{$log.Type}}</td>
+                    <td class="py-3 px-4 text-white">{{$log.Source}}</td>
+                    <td class="py-3 px-4 text-white">{{$log.Marketing}}</td>
+                    <td class="py-3 px-4 text-white">{{$log.Validation}}</td>
+                    <td class="py-3 px-4 truncate max-w-xs text-slate-300">{{$log.Referrer}}</td>
+                  </tr>
+                {{end}}
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {{else if eq .ActiveMenu "homepage"}}
+      <!-- Homepage Management Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="home" class="w-5 h-5 text-purple-400"></i>
+            Create Homepage Entry
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Tambah entri baru untuk homepage</p>
+        </div>
+        <form id="homepageCreateForm" method="POST" action="/admin/homepage/create" class="space-y-4">
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Category</label>
+            <select name="category" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all">
+              <option value="primary">Primary</option>
+              <option value="secondary">Secondary</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Icon (image URL)</label>
+            <input name="icon" placeholder="https://..." class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Title</label>
+            <input name="title" required class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">URL</label>
+            <input name="url" placeholder="https://..." class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+        </form>
+        <div class="flex gap-3 mt-6">
+          <button form="homepageCreateForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Save Entry
+          </button>
+          <form method="POST" action="/admin/homepage/clear" onsubmit="return confirm('Clear all homepage entries?');">
+            <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Clear All
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+            <i data-lucide="list" class="w-5 h-5 text-purple-400"></i>
+            Homepage List
+          </h3>
+          <div x-data="{tab: 'primary'}">
+            <div class="flex gap-2 mb-6">
+              <button @click="tab='primary'" :class="tab==='primary' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2 rounded-xl transition-all">Primary</button>
+              <button @click="tab='secondary'" :class="tab==='secondary' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2 rounded-xl transition-all">Secondary</button>
+            </div>
+            <div x-show="tab==='primary'">
+              {{if eq (len .PrimaryList) 0}}
+                <p class="text-slate-400 text-center py-8">No primary entries.</p>
+              {{else}}
+                <ul class="space-y-4">
+                  {{range $i, $item := .PrimaryList}}
+                    <li class="glass-light rounded-xl p-4" x-data="{edit:false}">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                          <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-slate-200 text-sm font-semibold border border-slate-700">{{inc $i}}</span>
+                          <img src="{{$item.Icon}}" alt="icon" class="w-10 h-10 rounded-lg" onerror="this.style.display='none'" />
+                          <div>
+                            <div class="font-medium text-white">{{$item.Title}}</div>
+                            <a class="text-sm text-purple-400 hover:text-purple-300 transition-colors" href="{{$item.URL}}" target="_blank">{{$item.URL}}</a>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                          <button @click="edit = !edit" class="text-sm text-slate-300 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg transition-all flex items-center gap-1">
+                            <i data-lucide="edit" class="w-3 h-3"></i>
+                            Edit
+                          </button>
+                          <form method="POST" action="/admin/homepage/delete" onsubmit="return confirm('Delete this entry?');">
+                            <input type="hidden" name="id" value="{{$item.ID}}" />
+                            <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                              <i data-lucide="trash-2" class="w-3 h-3"></i>
+                              Delete
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                      <div x-show="edit" class="mt-4 border-t border-slate-700 pt-4">
+                        <form method="POST" action="/admin/homepage/edit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <input type="hidden" name="id" value="{{$item.ID}}" />
+                          <input name="title" value="{{$item.Title}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="Title" />
+                          <input name="icon" value="{{$item.Icon}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="Icon URL" />
+                          <input name="url" value="{{$item.URL}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all md:col-span-2" placeholder="Link URL" />
+                          <div class="md:col-span-3">
+                            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                              <i data-lucide="save" class="w-4 h-4"></i>
+                              Save Changes
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    </li>
+                  {{end}}
+                </ul>
+              {{end}}
+            </div>
+            <div x-show="tab==='secondary'">
+              {{if eq (len .SecondaryList) 0}}
+                <p class="text-slate-400 text-center py-8">No secondary entries.</p>
+              {{else}}
+                <ul class="space-y-4">
+                  {{range $i, $item := .SecondaryList}}
+                    <li class="glass-light rounded-xl p-4" x-data="{edit:false}">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                          <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-slate-200 text-sm font-semibold border border-slate-700">{{inc $i}}</span>
+                          <img src="{{$item.Icon}}" alt="icon" class="w-10 h-10 rounded-lg" onerror="this.style.display='none'" />
+                          <div>
+                            <div class="font-medium text-white">{{$item.Title}}</div>
+                            <a class="text-sm text-purple-400 hover:text-purple-300 transition-colors" href="{{$item.URL}}" target="_blank">{{$item.URL}}</a>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                          <button @click="edit = !edit" class="text-sm text-slate-300 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg transition-all flex items-center gap-1">
+                            <i data-lucide="edit" class="w-3 h-3"></i>
+                            Edit
+                          </button>
+                          <form method="POST" action="/admin/homepage/delete" onsubmit="return confirm('Delete this entry?');">
+                            <input type="hidden" name="id" value="{{$item.ID}}" />
+                            <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                              <i data-lucide="trash-2" class="w-3 h-3"></i>
+                              Delete
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                      <div x-show="edit" class="mt-4 border-t border-slate-700 pt-4">
+                        <form method="POST" action="/admin/homepage/edit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <input type="hidden" name="id" value="{{$item.ID}}" />
+                          <input name="title" value="{{$item.Title}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="Title" />
+                          <input name="icon" value="{{$item.Icon}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="Icon URL" />
+                          <input name="url" value="{{$item.URL}}" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all md:col-span-2" placeholder="Link URL" />
+                          <div class="md:col-span-3">
+                            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                              <i data-lucide="save" class="w-4 h-4"></i>
+                              Save Changes
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    </li>
+                  {{end}}
+                </ul>
+              {{end}}
+            </div>
+          </div>
+        </div>
+      </section>
+      {{else if eq .ActiveMenu "settings"}}
+      <!-- App Version Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="badge-check" class="w-5 h-5 text-purple-400"></i>
+            App Version
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Set versi aplikasi sebagai angka. Versi sekarang: {{.Settings.Version}}</p>
+        </div>
+        <form method="POST" action="/admin/settings/version" class="flex items-center gap-3">
+          <input type="number" inputmode="numeric" name="version" min="0" value="{{.Settings.Version}}" class="no-spinner px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="misal: 123" />
+          <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Save Version
+          </button>
+        </form>
+      </section>
+      <!-- API Tokens Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="key-round" class="w-5 h-5 text-purple-400"></i>
+            API Tokens
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Generate token JWT untuk akses API privat. Hapus token untuk revoke.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <form method="POST" action="/admin/settings/token/generate" class="flex gap-3 items-center">
+            <label class="text-slate-300 text-sm">Expires</label>
+            <select name="ttl_days" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all">
+              <option value="7">7 hari</option>
+              <option value="15">15 hari</option>
+              <option value="30">30 hari</option>
+              <option value="60">60 hari</option>
+              <option value="90">90 hari</option>
+              <option value="120">120 hari</option>
+              <option value="365" selected>1 tahun (365 hari)</option>
+            </select>
+            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Generate Token
+            </button>
+          </form>
+        </div>
+        <div class="mt-8">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="database" class="w-5 h-5 text-purple-400"></i>
+            Token List
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left border-b border-slate-700">
+                <tr>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Token</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Expires</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{if eq (len .Tokens) 0}}
+                  <tr><td colspan="5" class="py-4 px-4 text-slate-400 text-center">Belum ada token.</td></tr>
+                {{else}}
+                  {{range .Tokens}}
+                    <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                      <td class="py-3 px-4 text-xs text-purple-300 font-mono break-all">{{first8 .Token}}...{{last8 .Token}}</td>
+                      <td class="py-3 px-4 text-slate-300">{{.ExpiresAt}}</td>
+                      <td class="py-3 px-4 text-right">
+                        <form method="POST" action="/admin/settings/token/delete" onsubmit="return confirm('Delete token ini?');" class="inline-flex items-center gap-1">
+                          <input type="hidden" name="id" value="{{.ID}}" />
+                          <button class="text-xs text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-1" title="Delete">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i>
+                            Delete
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  {{end}}
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- Settings Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="settings" class="w-5 h-5 text-purple-400"></i>
+            Redirect Apps
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Kelola aplikasi redirect</p>
+        </div>
+        <form id="settingsRedirectForm" method="POST" action="/admin/settings/redirect/create" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" name="package_name" placeholder="Package Name" class="md:col-span-2 px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          <input type="url" name="redirect_url" placeholder="Redirect URL" class="md:col-span-2 px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          <select name="status" class="px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all">
+            <option value="enabled">Enabled</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </form>
+        <div class="flex gap-3 mt-6">
+          <button form="settingsRedirectForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Create
+          </button>
+          <form method="POST" action="/admin/settings/redirect/clear" onsubmit="return confirm('Clear all redirect apps?');">
+            <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Clear All
+            </button>
+          </form>
+        </div>
+        <div class="mt-8">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="database" class="w-5 h-5 text-purple-400"></i>
+            Redirect Apps List
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left border-b border-slate-700">
+                <tr>
+                  <th class="py-3 px-4 text-slate-300 font-medium">ID</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Package</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Redirect URL</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Status</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{if eq (len .RedirectApps) 0}}
+                  <tr><td colspan="5" class="py-4 px-4 text-slate-400 text-center">No redirect apps.</td></tr>
+                {{else}}
+                  {{range .RedirectApps}}
+                    <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                      <td class="py-3 px-4 text-xs text-slate-300">{{.ID}}</td>
+                      <td class="py-3 px-4 text-white">{{.PackageName}}</td>
+                      <td class="py-3 px-4"><a href="{{.RedirectURL}}" target="_blank" class="text-purple-400 hover:text-purple-300 transition-colors">{{.RedirectURL}}</a></td>
+                      <td class="py-3 px-4 text-white">{{.Status}}</td>
+                      <td class="py-3 px-4">
+                        <div x-data="{edit:false}" class="space-y-3">
+                          <div class="flex items-center gap-3">
+                            <button type="button" @click="edit=!edit" class="text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+                              <i data-lucide="pencil" class="w-3 h-3"></i>
+                              Edit
+                            </button>
+                            <form method="POST" action="/admin/settings/redirect/delete" onsubmit="return confirm('Delete this redirect app?');">
+                              <input type="hidden" name="id" value="{{.ID}}" />
+                              <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                Delete
+                              </button>
+                            </form>
+                          </div>
+                          <div x-show="edit" class="border-t border-slate-700 pt-3">
+                            <form method="POST" action="/admin/settings/redirect/edit" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <input type="hidden" name="id" value="{{.ID}}" />
+                              <div>
+                                <label class="block text-slate-300 text-xs font-medium mb-1">Package Name</label>
+                                <input type="text" name="package_name" value="{{.PackageName}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white" />
+                              </div>
+                              <div>
+                                <label class="block text-slate-300 text-xs font-medium mb-1">Status</label>
+                                <select name="status" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white">
+                                  <option value="enabled" {{if eq .Status "enabled"}}selected{{end}}>Enabled</option>
+                                  <option value="disabled" {{if eq .Status "disabled"}}selected{{end}}>Disabled</option>
+                                </select>
+                              </div>
+                              <div class="md:col-span-2">
+                                <label class="block text-slate-300 text-xs font-medium mb-1">Redirect URL</label>
+                                <input type="url" name="redirect_url" value="{{.RedirectURL}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white" />
+                              </div>
+                              <div class="md:col-span-2 flex gap-2">
+                                <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                                  <i data-lucide="save" class="w-4 h-4"></i>
+                                  Save
+                                </button>
+                                <button type="button" @click="edit=false" class="glass-light text-slate-300 px-4 py-2 rounded-xl hover:text-white transition-all">Cancel</button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  {{end}}
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      {{else if eq .ActiveMenu "whitelist"}}
+      <!-- Whitelist Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-purple-400"></i>
+            Tambah Rules (Sekaligus)
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Isi salah satu atau semua field di bawah. Field kosong akan diabaikan.</p>
+        </div>
+        <form id="whitelistAddForm" method="POST" action="/admin/whitelist/add" class="space-y-4">
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Source</label>
+            <input name="source" placeholder="contoh: playstore" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Marketing</label>
+            <input name="marketing" placeholder="contoh: campaign_x" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Validation</label>
+            <input name="validation" placeholder="contoh: valid_referrer" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+        </form>
+        <div class="flex gap-3 mt-6">
+          <button form="whitelistAddForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Tambah
+          </button>
+          <form method="POST" action="/admin/whitelist/clear" onsubmit="return confirm('Clear semua whitelist rules?');">
+            <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Clear All
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-purple-400"></i>
+            Whitelist Rules
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left border-b border-slate-700">
+                <tr>
+                  <th class="py-3 px-4 text-slate-300 font-medium">No</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Source</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Marketing</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Validation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{if eq (len .WhitelistRows) 0}}
+                  <tr><td colspan="4" class="py-4 px-4 text-slate-400 text-center">Belum ada rules.</td></tr>
+                {{else}}
+                  {{range $i, $r := .WhitelistRows}}
+                    <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                      <td class="py-3 px-4 text-xs text-slate-300">{{$i | inc}}</td>
+                      <td class="py-3 px-4 text-white">
+                        {{$r.Source}}
+                      </td>
+                      <td class="py-3 px-4 text-white">
+                        {{$r.Marketing}}
+                      </td>
+                      <td class="py-3 px-4 text-white">
+                        {{$r.Validation}}
+                      </td>
+                    </tr>
+                  {{end}}
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      {{else if eq .ActiveMenu "extension"}}
+      <!-- Extension Section -->
+      <section class="glass-light rounded-2xl p-6 mb-6" data-aos="fade-up">
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+            <i data-lucide="puzzle" class="w-5 h-5 text-purple-400"></i>
+            Add Extension
+          </h3>
+          <p class="text-slate-400 text-sm mt-1">Tambah ekstensi baru</p>
+        </div>
+        <form id="extensionCreateForm" method="POST" action="/admin/extension/create" class="space-y-4">
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Name</label>
+            <input name="name" required class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Extension ID</label>
+            <input name="ext_id" required class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="e.g. aaaaaaaabbbbbbbbbcccccc" />
+          </div>
+          <div>
+            <label class="block text-slate-300 text-sm font-medium mb-2">Extension URL</label>
+            <input name="url" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" placeholder="https://..." />
+          </div>
+        </form>
+        <div class="flex gap-3 mt-6">
+          <button form="extensionCreateForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Save
+          </button>
+          <form method="POST" action="/admin/extension/clear" onsubmit="return confirm('Clear all extensions?');">
+            <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Clear All
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="list" class="w-5 h-5 text-purple-400"></i>
+            Extensions List
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left border-b border-slate-700">
+                <tr>
+                  <th class="py-3 px-4 text-slate-300 font-medium">ID</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Name</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Extension ID</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">URL</th>
+                  <th class="py-3 px-4 text-slate-300 font-medium">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{if eq (len .Extensions) 0}}
+                  <tr><td colspan="5" class="py-4 px-4 text-slate-400 text-center">No extensions.</td></tr>
+                {{else}}
+                  {{range .Extensions}}
+                    <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                      <td class="py-3 px-4 text-xs text-slate-400">{{.ID}}</td>
+                      <td class="py-3 px-4 text-white">{{.Name}}</td>
+                      <td class="py-3 px-4 text-white font-mono text-xs">{{.ExtID}}</td>
+                      <td class="py-3 px-4"><a href="{{.URL}}" target="_blank" class="text-purple-400 hover:text-purple-300 transition-colors">{{.URL}}</a></td>
+                      <td class="py-3 px-4">
+                        <div x-data="{edit:false}" class="space-y-3">
+                          <div class="flex items-center gap-3">
+                            <button type="button" @click="edit=!edit" class="text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+                              <i data-lucide="pencil" class="w-3 h-3"></i>
+                              Edit
+                            </button>
+                            <form method="POST" action="/admin/extension/delete" onsubmit="return confirm('Delete this extension?');">
+                              <input type="hidden" name="id" value="{{.ID}}" />
+                              <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                Delete
+                              </button>
+                            </form>
+                          </div>
+                          <div x-show="edit" class="border-t border-slate-700 pt-3">
+                            <form method="POST" action="/admin/extension/edit" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <input type="hidden" name="id" value="{{.ID}}" />
+                              <div>
+                                <label class="block text-slate-300 text-xs font-medium mb-1">Name</label>
+                                <input type="text" name="name" value="{{.Name}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white" />
+                              </div>
+                              <div>
+                                <label class="block text-slate-300 text-xs font-medium mb-1">Extension ID</label>
+                                <input type="text" name="ext_id" value="{{.ExtID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white" />
+                              </div>
+                              <div class="md:col-span-2">
+                                <label class="block text-slate-300 text-xs font-medium mb-1">URL</label>
+                                <input type="url" name="url" value="{{.URL}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white" />
+                              </div>
+                              <div class="md:col-span-2 flex gap-2">
+                                <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                                  <i data-lucide="save" class="w-4 h-4"></i>
+                                  Save
+                                </button>
+                                <button type="button" @click="edit=false" class="glass-light text-slate-300 px-4 py-2 rounded-xl hover:text-white transition-all">Cancel</button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  {{end}}
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      {{else if eq .ActiveMenu "advertisers"}}
+      <!-- Advertisers Section -->
+      <section class="space-y-6" x-data="{tab: 'major'}">
+        <div class="glass-light rounded-2xl p-6" data-aos="fade-up">
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+              <i data-lucide="megaphone" class="w-5 h-5 text-purple-400"></i>
+              Ads Networks Settings
+            </h3>
+            <p class="text-slate-400 text-sm mt-1">Kelola pengaturan jaringan iklan</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="glass-light rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium text-white">Banner on Homepage</div>
+                <div class="text-xs text-slate-400">Status: {{if .Settings.BannerOnHomepage}}Enabled{{else}}Disabled{{end}}</div>
+              </div>
+              <form method="POST" action="/admin/advertisers/settings/toggle">
+                <input type="hidden" name="key" value="BannerOnHomepage" />
+                <input type="hidden" name="value" value="{{if .Settings.BannerOnHomepage}}0{{else}}1{{end}}" />
+                <button class="{{if .Settings.BannerOnHomepage}}bg-gradient-to-r from-red-500 to-red-600{{else}}bg-gradient-to-r from-green-500 to-green-600{{end}} text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all">{{if .Settings.BannerOnHomepage}}Disable{{else}}Enable{{end}}</button>
+              </form>
+            </div>
+            <div class="glass-light rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium text-white">Native on Homepage</div>
+                <div class="text-xs text-slate-400">Status: {{if .Settings.NativeOnHomepage}}Enabled{{else}}Disabled{{end}}</div>
+              </div>
+              <form method="POST" action="/admin/advertisers/settings/toggle">
+                <input type="hidden" name="key" value="NativeOnHomepage" />
+                <input type="hidden" name="value" value="{{if .Settings.NativeOnHomepage}}0{{else}}1{{end}}" />
+                <button class="{{if .Settings.NativeOnHomepage}}bg-gradient-to-r from-red-500 to-red-600{{else}}bg-gradient-to-r from-green-500 to-green-600{{end}} text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all">{{if .Settings.NativeOnHomepage}}Disable{{else}}Enable{{end}}</button>
+              </form>
+            </div>
+            <div class="glass-light rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium text-white">Interstitial on Link</div>
+                <div class="text-xs text-slate-400">Status: {{if .Settings.InterstitialOnLink}}Enabled{{else}}Disabled{{end}}</div>
+              </div>
+              <form method="POST" action="/admin/advertisers/settings/toggle">
+                <input type="hidden" name="key" value="InterstitialOnLink" />
+                <input type="hidden" name="value" value="{{if .Settings.InterstitialOnLink}}0{{else}}1{{end}}" />
+                <button class="{{if .Settings.InterstitialOnLink}}bg-gradient-to-r from-red-500 to-red-600{{else}}bg-gradient-to-r from-green-500 to-green-600{{end}} text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all">{{if .Settings.InterstitialOnLink}}Disable{{else}}Enable{{end}}</button>
+              </form>
+            </div>
+            <div class="glass-light rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium text-white">App Open on Start</div>
+                <div class="text-xs text-slate-400">Status: {{if .Settings.AppOpenOnStart}}Enabled{{else}}Disabled{{end}}</div>
+              </div>
+              <form method="POST" action="/admin/advertisers/settings/toggle">
+                <input type="hidden" name="key" value="AppOpenOnStart" />
+                <input type="hidden" name="value" value="{{if .Settings.AppOpenOnStart}}0{{else}}1{{end}}" />
+                <button class="{{if .Settings.AppOpenOnStart}}bg-gradient-to-r from-red-500 to-red-600{{else}}bg-gradient-to-r from-green-500 to-green-600{{end}} text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all">{{if .Settings.AppOpenOnStart}}Disable{{else}}Enable{{end}}</button>
+              </form>
+            </div>
+          </div>
+          <div class="mt-6 glass-light rounded-xl p-4">
+            <div class="font-medium text-white mb-2 flex items-center gap-2">
+              <i data-lucide="timer" class="w-4 h-4 text-purple-400"></i>
+              Interstitial Interval (Web Page Link)
+            </div>
+            <div class="text-xs text-slate-400 mb-3">Status: {{if .Settings.InterstitialLinkIntervalEnabled}}Enabled{{else}}Disabled{{end}} | Current: {{.Settings.InterstitialLinkInterval}}</div>
+            <div class="flex items-end justify-between gap-3">
+              <form method="POST" action="/admin/advertisers/settings/interval/save" class="flex gap-2 items-end">
+                <input type="number" min="0" name="interval" value="{{.Settings.InterstitialLinkInterval}}" class="bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all w-40 no-spinner" />
+                <button class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all" type="submit">Save Interval</button>
+              </form>
+              <form method="POST" action="/admin/advertisers/settings/toggle" class="inline">
+                <input type="hidden" name="key" value="InterstitialLinkIntervalEnabled" />
+                <input type="hidden" name="value" value="{{if .Settings.InterstitialLinkIntervalEnabled}}0{{else}}1{{end}}" />
+                <button class="{{if .Settings.InterstitialLinkIntervalEnabled}}bg-gradient-to-r from-red-500 to-red-600{{else}}bg-gradient-to-r from-green-500 to-green-600{{end}} text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all">{{if .Settings.InterstitialLinkIntervalEnabled}}Disable{{else}}Enable{{end}}</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-2" data-aos="fade-up">
+          <button @click="tab='major'" :class="tab==='major' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'glass-light text-slate-300 hover:text-white'" class="px-6 py-3 rounded-xl transition-all">Major Ads</button>
+          <button @click="tab='minor'" :class="tab==='minor' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'glass-light text-slate-300 hover:text-white'" class="px-6 py-3 rounded-xl transition-all">Minor Ads</button>
+        </div>
+
+        <!-- Major Ads Section -->
+        <section x-show="tab==='major'" class="glass-light rounded-2xl p-6" data-aos="fade-up">
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+              <i data-lucide="smartphone" class="w-5 h-5 text-purple-400"></i>
+              Major Ads (AdMob)
+            </h3>
+            <p class="text-slate-400 text-sm mt-1">Kelola iklan utama AdMob</p>
+          </div>
+          <form id="majorCreateForm" method="POST" action="/admin/advertisers/major/create" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-slate-300 text-sm font-medium mb-2">Publisher ID</label>
+              <input type="text" name="admob_publisher_id" placeholder="Publisher ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Banner Unit ID</label>
+              <input type="text" name="banner_unit_id" placeholder="Banner Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Interstitial Unit ID</label>
+              <input type="text" name="interstitial_unit_id" placeholder="Interstitial Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Native Unit ID</label>
+              <input type="text" name="native_unit_id" placeholder="Native Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">App Open Unit ID</label>
+              <input type="text" name="app_open_unit_id" placeholder="App Open Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+          </form>
+          <div class="flex gap-3 mt-6">
+            <button form="majorCreateForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Create
+            </button>
+            <form method="POST" action="/admin/advertisers/major/clear">
+              <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                Clear All
+              </button>
+            </form>
+          </div>
+          <div class="mt-8">
+            <h4 class="font-medium text-white mb-4 flex items-center gap-2">
+              <i data-lucide="list" class="w-4 h-4 text-purple-400"></i>
+              Major Ads List
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="text-left border-b border-slate-700">
+                  <tr>
+                    <th class="py-3 px-4 text-slate-300 font-medium">No</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Publisher ID</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Banner</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Interstitial</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Native</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">App Open</th>
+                    
+                    <th class="py-3 px-4 text-slate-300 font-medium">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{if eq (len .MajorAds) 0}}
+                    <tr><td colspan="7" class="py-4 px-4 text-slate-400 text-center">No major ads.</td></tr>
+                  {{else}}
+                    {{range $i, $m := .MajorAds}}
+                      <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                        <td class="py-3 px-4 text-xs text-slate-300">{{$i | inc}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{last4 $m.AdmobPublisherID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{last4 $m.BannerUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{last4 $m.InterstitialUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{last4 $m.NativeUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{last4 $m.AppOpenUnitID}}</td>
+                        <td class="py-3 px-4">
+                          <div x-data="{edit:false}" class="space-y-3">
+                            <div class="flex items-center gap-3">
+                              <button type="button" @click="edit=!edit" class="text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                                Edit
+                              </button>
+                              <form method="POST" action="/admin/advertisers/major/delete" onsubmit="return confirm('Delete this row?');">
+                                <input type="hidden" name="id" value="{{$m.ID}}" />
+                                <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                  Delete
+                                </button>
+                              </form>
+                            </div>
+                            <div x-show="edit" class="border-t border-slate-700 pt-3">
+                              <form method="POST" action="/admin/advertisers/major/edit" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <input type="hidden" name="id" value="{{$m.ID}}" />
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Publisher ID</label>
+                                  <input type="text" name="admob_publisher_id" value="{{$m.AdmobPublisherID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Banner Unit ID</label>
+                                  <input type="text" name="banner_unit_id" value="{{$m.BannerUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Interstitial Unit ID</label>
+                                  <input type="text" name="interstitial_unit_id" value="{{$m.InterstitialUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Native Unit ID</label>
+                                  <input type="text" name="native_unit_id" value="{{$m.NativeUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">App Open Unit ID</label>
+                                  <input type="text" name="app_open_unit_id" value="{{$m.AppOpenUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div class="md:col-span-2 flex gap-2">
+                                  <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    Save
+                                  </button>
+                                  <button type="button" @click="edit=false" class="glass-light text-slate-300 px-4 py-2 rounded-xl hover:text-white transition-all">Cancel</button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    {{end}}
+                  {{end}}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Minor Ads Section -->
+        <section x-show="tab==='minor'" class="glass-light rounded-2xl p-6" data-aos="fade-up">
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-white flex items-center gap-2">
+              <i data-lucide="tablet" class="w-5 h-5 text-purple-400"></i>
+              Minor Ads (Ad Manager)
+            </h3>
+            <p class="text-slate-400 text-sm mt-1">Kelola iklan Ad Manager</p>
+          </div>
+          <form id="minorCreateForm" method="POST" action="/admin/advertisers/minor/create" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Banner Ad Unit ID</label>
+              <input type="text" name="ad_manager_banner_ad_unit_id" placeholder="Banner Ad Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Interstitial Ad Unit ID</label>
+              <input type="text" name="ad_manager_interstitial_ad_unit_id" placeholder="Interstitial Ad Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">Native Ad Unit ID</label>
+              <input type="text" name="ad_manager_native_ad_unit_id" placeholder="Native Ad Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+            <div>
+              <label class="block text-slate-300 text-sm font-medium mb-2">App Open Ad Unit ID</label>
+              <input type="text" name="ad_manager_app_open_ad_unit_id" placeholder="App Open Ad Unit ID" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+            </div>
+          </form>
+          <div class="flex gap-3 mt-6">
+            <button form="minorCreateForm" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Create
+            </button>
+            <form method="POST" action="/admin/advertisers/minor/clear">
+              <button class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                Clear All
+              </button>
+            </form>
+          </div>
+          <div class="mt-8">
+            <h4 class="font-medium text-white mb-4 flex items-center gap-2">
+              <i data-lucide="list" class="w-4 h-4 text-purple-400"></i>
+              Minor Ads List
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="text-left border-b border-slate-700">
+                  <tr>
+                    <th class="py-3 px-4 text-slate-300 font-medium">No</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Banner</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Interstitial</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">Native</th>
+                    <th class="py-3 px-4 text-slate-300 font-medium">App Open</th>
+                    
+                    <th class="py-3 px-4 text-slate-300 font-medium">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{if eq (len .MinorAds) 0}}
+                    <tr><td colspan="6" class="py-4 px-4 text-slate-400 text-center">No minor ads.</td></tr>
+                  {{else}}
+                    {{range $i, $m := .MinorAds}}
+                      <tr class="border-b border-slate-700/50 hover:bg-purple-500/5 transition-colors">
+                        <td class="py-3 px-4 text-xs text-slate-300">{{$i | inc}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{$m.AdManagerBannerAdUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{$m.AdManagerInterstitialAdUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{$m.AdManagerNativeAdUnitID}}</td>
+                        <td class="py-3 px-4 text-white font-mono text-xs">{{$m.AdManagerAppOpenAdUnitID}}</td>
+                        <td class="py-3 px-4">
+                          <div x-data="{edit:false}" class="space-y-3">
+                            <div class="flex items-center gap-3">
+                              <button type="button" @click="edit=!edit" class="text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                                Edit
+                              </button>
+                              <form method="POST" action="/admin/advertisers/minor/delete" onsubmit="return confirm('Delete this row?');">
+                                <input type="hidden" name="id" value="{{$m.ID}}" />
+                                <button class="text-sm text-red-400 hover:text-red-300 transition-colors flex items-center gap-1">
+                                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                  Delete
+                                </button>
+                              </form>
+                            </div>
+                            <div x-show="edit" class="border-t border-slate-700 pt-3">
+                              <form method="POST" action="/admin/advertisers/minor/edit" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <input type="hidden" name="id" value="{{$m.ID}}" />
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Banner Ad Unit ID</label>
+                                  <input type="text" name="ad_manager_banner_ad_unit_id" value="{{$m.AdManagerBannerAdUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Interstitial Ad Unit ID</label>
+                                  <input type="text" name="ad_manager_interstitial_ad_unit_id" value="{{$m.AdManagerInterstitialAdUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">Native Ad Unit ID</label>
+                                  <input type="text" name="ad_manager_native_ad_unit_id" value="{{$m.AdManagerNativeAdUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div>
+                                  <label class="block text-slate-300 text-xs font-medium mb-1">App Open Ad Unit ID</label>
+                                  <input type="text" name="ad_manager_app_open_ad_unit_id" value="{{$m.AdManagerAppOpenAdUnitID}}" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all" />
+                                </div>
+                                <div class="md:col-span-2 flex gap-2">
+                                  <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2" type="submit">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    Save
+                                  </button>
+                                  <button type="button" @click="edit=false" class="glass-light text-slate-300 px-4 py-2 rounded-xl hover:text-white transition-all">Cancel</button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    {{end}}
+                  {{end}}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+      {{else}}
+      <div class="bg-white p-4 rounded shadow">Menu not found.</div>
+      {{end}}
+      </div>
+    </main>
+  </div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try { if (window.lucide) { window.lucide.createIcons(); } } catch (e) {}
+    try { if (window.AOS) { window.AOS.init({ once: true, duration: 600, easing: 'ease-out' }); } } catch (e) {}
+  });
+</script>
+</body>
+</html>

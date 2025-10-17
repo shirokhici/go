@@ -1,0 +1,6 @@
+package views
+
+import _ "embed"
+
+//go:embed admin.html
+var AdminHTML string
